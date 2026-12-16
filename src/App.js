@@ -1,24 +1,17 @@
+import { useState } from "react";
 import "./App.css";
 import Countdown from "./Countdown";
 
 function App() {
+  const [target, setTarget] = useState(() => `${new Date().getFullYear() + 1}-01-01T00:00`);
   return (
-    <>
-      <Countdown
-        timeTillDate="05 26 2019, 6:00 am"
-        timeFormat="MM DD YYYY, h:mm a"
-      />
-
-      <Countdown
-        timeTillDate="05 26 2019, 6:00 am"
-        timeFormat="MM DD YYYY, h:mm a"
-      />
-
-      <Countdown
-        timeTillDate="05 26 2019, 6:00 am"
-        timeFormat="MM DD YYYY, h:mm a"
-      />
-    </>
+    <main>
+      <label>
+        Target date and time (local){" "}
+        <input type="datetime-local" value={target} onChange={e => setTarget(e.target.value)} />
+      </label>
+      {target && <Countdown key={target} timeTillDate={target} timeFormat="YYYY-MM-DDTHH:mm" />}
+    </main>
   );
 }
 

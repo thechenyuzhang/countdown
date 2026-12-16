@@ -1,5 +1,6 @@
 import React from "react";
 import moment from "moment";
+import remaining from "./duration";
 
 export default class Countdown extends React.Component {
   state = {
@@ -10,19 +11,15 @@ export default class Countdown extends React.Component {
   };
 
   componentDidMount() {
-    this.interval = setInterval(() => {
-      const { timeTillDate, timeFormat } = this.props;
-      const then = moment(timeTillDate, timeFormat);
-      const now = moment();
-      const countdown = moment(then - now);
-      const days = countdown.format("D");
-      const hours = countdown.format("HH");
-      const minutes = countdown.format("mm");
-      const seconds = countdown.format("ss");
-
-      this.setState({ days, hours, minutes, seconds });
-    }, 1000);
+    this.tick();
+    this.interval = setInterval(this.tick, 1000);
   }
+
+  tick = () => {
+    const { timeTillDate, timeFormat } = this.props;
+    const target = moment(timeTillDate, timeFormat);
+    this.setState(remaining(target.isValid() ? target.valueOf() - Date.now() : 0));
+  };
 
   componentWillUnmount() {
     if (this.interval) {
@@ -34,7 +31,7 @@ export default class Countdown extends React.Component {
     const { days, hours, minutes, seconds } = this.state;
 
     // Mapping the date values to radius values
-    const daysRadius = mapNumber(days, 30, 0, 0, 360);
+    const daysRadius = mapNumber(Math.min(days, 30), 30, 0, 0, 360);
     const hoursRadius = mapNumber(hours, 24, 0, 0, 360);
     const minutesRadius = mapNumber(minutes, 60, 0, 0, 360);
     const secondsRadius = mapNumber(seconds, 60, 0, 0, 360);

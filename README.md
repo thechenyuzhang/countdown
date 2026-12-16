@@ -1,6 +1,21 @@
-# countdown
+# Countdown • One event in local time
 
-Everyone needs a little tool to show the countdown of the important days.
-it oculd be the graduation day, wedding, demo day at Y Combinator.
+Choose a date and time to see the remaining days, hours, minutes and seconds. The initial target is the next local New Year, and expired events stay at zero.
 
-![Screenshot 2023-02-04 at 1 13 08 AM](https://user-images.githubusercontent.com/22360911/216752224-d6f38905-5e42-46b0-b245-f69d69b018b8.png)
+## How it works
+
+[The date picker](src/App.js) feeds [the clock](src/Countdown.js). [Duration arithmetic](src/duration.js) converts elapsed seconds directly into display fields, keeping a 45-day interval intact across calendar months.
+
+Run `npm ci` and `npm start` for the React interface. Try tomorrow, a date more than a month away and a past event. The independent timer test needs only Node 18 or newer.
+
+## Offline check
+
+```sh
+node --test duration.test.js
+```
+
+## Results and limits
+
+The local test passed for 45 days plus 01:02:03, the boundary below 24 hours and a negative duration. The tests isolate elapsed time from calendar formatting.
+
+[Original design at the original revision](https://github.com/thechenyuzhang/countdown/blob/8bddaa9783050ae9042686c6e5a48a40741ec3d6/README.md)
